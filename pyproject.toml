@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "photoharness"
+version = "0.3.0"
+description = "Gather photos from every drive and zip, remove duplicates, and sort them by year, month and day. Runs on your own computer."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "src/photoharness/fonts/LICENSE-*.txt"]
+authors = [{ name = "Michael Foresto" }]
+requires-python = ">=3.11"
+dependencies = ["pillow>=11.0", "pillow-heif>=0.21", "numpy>=2.0", "exifread>=3.0"]
+
+[project.optional-dependencies]
+raw = ["rawpy>=0.24"]
+dev = ["pytest>=8", "build"]
+
+[project.scripts]
+ph = "photoharness.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/photoharness"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
