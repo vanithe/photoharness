@@ -23,18 +23,46 @@ works in two steps, so you can change your mind.
 
 ## Get started
 
-You need [Python 3.11 or newer](https://www.python.org/downloads/).
+### Windows 10 or 11 (easiest)
 
-**Windows:** download this project (green **Code** button, then **Download ZIP**), unzip it, and double-click `start-windows.bat`.
+1. Go to the [latest release](https://github.com/vanithe/photoharness/releases/latest) and download
+   `photoharness-setup-0.3.1.exe` (the number may be newer).
+2. Double-click it. If Windows says **"Windows protected your PC"**, click **More info**, then **Run anyway**.
+   This shows because the free app isn't signed with a paid certificate yet.
+3. Click through the installer. It installs for you alone and never asks for an administrator password.
+4. Open **photoharness** from the Start menu. A black window opens with the app's address, and the app opens in
+   your browser. Keep the black window open while you use it, and close it when you're done.
 
-**macOS or Linux:**
+You don't need Python. To remove it later, use **Settings > Apps**. Uninstalling leaves your photos and choices alone.
+
+### Windows, from the code
+
+If you'd rather run the code itself, install [Python 3.11 or newer](https://www.python.org/downloads/windows/)
+(leave **py launcher** ticked), then:
+
+1. On this page, click the green **Code** button, then **Download ZIP**, and unzip it.
+2. Double-click `start-windows.bat`. The first time, it spends a minute or two setting up.
+
+### macOS or Linux
+
+You need Python 3.11 or newer. In a terminal:
+
 ```bash
 git clone https://github.com/vanithe/photoharness && cd photoharness
 python3 -m venv .venv && .venv/bin/pip install -e ".[raw]"
 .venv/bin/ph
 ```
 
-The app opens in your browser. On a Windows PC with WSL, run it on the Windows side: reading drives through WSL is much slower.
+On a Windows PC with WSL, use the Windows installer instead: reading drives through WSL is much slower.
+
+### Your first run
+
+1. **Find photos:** tick the drives or folders to search, then press **Find my photos**. Try one folder first.
+2. **Duplicates:** check the look-alike groups and approve them. Exact copies are already handled for you.
+3. **Library:** see how your year, month and day folders will look.
+4. **Copy to folders:** choose an empty folder on a drive with room, such as `D:\Photos`, then press **Copy**.
+
+Nothing is moved or deleted until you press **Delete** or approve a batch of screenshots, and even then you can put things back until you choose **Delete for good**.
 
 **Just looking?** `python scripts/demo.py` opens it on a made-up photo collection. The pictures on this page come from there.
 
@@ -124,7 +152,6 @@ ph web                                   # the app
 - [ ] Watch a folder and file new photos as they arrive
 - [ ] Videos and Live Photos
 - [ ] Fix a wrong date by hand
-- [ ] An installer that doesn't need Python
 
 ## Helping out
 
@@ -133,8 +160,9 @@ Please don't attach personal photos to an issue; `scripts/demo.py` can make stan
 
 ## License
 
-[MIT](LICENSE): use it, change it and share it, for free. The bundled Atkinson Hyperlegible and Gabarito fonts have their
-own [open license](src/photoharness/fonts).
+Copyright (c) 2026 Michael Foresto. photoharness is free and open source under the [MIT License](LICENSE): use it,
+change it and share it, as long as the copyright notice comes along. The fonts and libraries it uses keep their own
+open licenses, listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 ---
 Sibling project: **jobharness**, a private job-search tracker that runs on your own computer.

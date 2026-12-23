@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Michael Foresto
 """Looking inside zip and tar files, including zips inside zips, without unpacking them to disk."""
 from __future__ import annotations
 

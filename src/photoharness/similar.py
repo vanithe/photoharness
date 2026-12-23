@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Michael Foresto
 """Finding look-alikes, and remembering what you decided about them.
 
 Identical files never reach this module: they share one SHA-256, so they are already one photo.

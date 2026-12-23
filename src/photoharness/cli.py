@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Michael Foresto
 """The `ph` command."""
 from __future__ import annotations
 
@@ -72,7 +74,7 @@ def main(argv=None) -> int:
             except OSError:
                 print(f"Port {port} is busy. photoharness may already be running; otherwise try: ph web --port {port + 1}")
                 return 1
-            print(f"photoharness is open at:\n\n  {url}\n\nKeep this window open. Press Ctrl+C to stop.")
+            print(f"photoharness is open at:\n\n  {url}\n\nKeep this window open. Press Ctrl+C to stop.", flush=True)
             if not getattr(a, "no_browser", False):
                 webbrowser.open(url)
             try:

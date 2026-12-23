@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Michael Foresto
 """The app itself: a small web server that only this computer can reach."""
 from __future__ import annotations
 
@@ -399,7 +401,9 @@ def handler(app: App, token: str, port: int):
                 else:
                     return self.send(404)
                 self.json({"ok": True})
-            except (ValueError, KeyError, TypeError) as e:
+            except KeyError:
+                self.json({"error": "Part of that request was missing. Reload the page and try again."}, 400)
+            except (ValueError, TypeError) as e:
                 self.json({"error": str(e)}, 400)
             except Exception as e:  # noqa: BLE001
                 self.json({"error": f"Something went wrong: {e}"}, 500)

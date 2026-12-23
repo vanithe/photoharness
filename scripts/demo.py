@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Michael Foresto
 """Builds a made-up photo collection (drawn, not photographed) and opens the app on it.
 
 python scripts/demo.py [folder]     nothing here comes from anyone's real photos

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Michael Foresto
 """Finding every photo in the places you chose. Only ever reads."""
 from __future__ import annotations
 

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Michael Foresto
 """The index: one SQLite file that remembers what was found and what you decided."""
 from __future__ import annotations
 

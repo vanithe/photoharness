@@ -2,3 +2,7 @@
 *.sh text eol=lf
 *.woff2 binary
 *.jpg binary
+*.heic binary
+*.ico binary
+*.ps1 text eol=crlf
+*.iss text eol=crlf

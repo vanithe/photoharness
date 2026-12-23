@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Michael Foresto
 """Deleting, in two steps.
 
 Delete moves files into a "photoharness deleted" folder on the same drive, where they can be put back.

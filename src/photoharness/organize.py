@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Michael Foresto
 """Copying the keepers into year/month/day. Copies, checks each copy, and never overwrites."""
 from __future__ import annotations
 

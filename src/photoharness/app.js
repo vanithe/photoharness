@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Michael Foresto
 "use strict";
 const $ = s => document.querySelector(s), main = $("#main");
 // Builds elements from text only, so a file name can never become markup.
@@ -40,7 +42,7 @@ async function state() {
   $("#n-find").textContent = S.copies ? num(S.copies) : ""; $("#n-library").textContent = S.library ? num(S.library) : "";
   const odd = S.kinds.screenshot + S.kinds.graphic; $("#n-others").textContent = odd ? num(odd) : ""; $("#n-deleted").textContent = S.deleted ? num(S.deleted) : "";
   $("#n-aside").textContent = S.aside ? num(S.aside) : ""; $("#n-problems").textContent = S.problems ? num(S.problems) : "";
-  $("#ver").textContent = "Version " + S.version;
+  $("#ver").textContent = "Version " + S.version + " \u00b7 \u00a9 2026 Michael Foresto \u00b7 MIT license";
   return S;
 }
 const pic = (p, cls) => p.status === "ok" ? h("img", {src: `/thumb/${p.sha}`, alt: p.name, loading: "lazy", className: cls || ""}) : h("em", {}, `No preview: ${p.name}`);

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Michael Foresto
 import hashlib
 import io
 import json
@@ -231,7 +233,7 @@ def test_heic_and_odd_modes(db, tmp_path):
     im = picture(8, 640, 480)
     s = tmp_path / "s"
     s.mkdir()
-    im.save(s / "a.heic", quality=90)
+    (s / "a.heic").write_bytes((Path(__file__).parent / "data/drawn.heic").read_bytes())  # pi-heif only reads
     im.save(s / "a.png")
     im.convert("P").save(s / "p.png")
     im.convert("I;16").save(s / "deep.tif")
@@ -285,6 +287,7 @@ def test_app_end_to_end_and_locked_down(db, tmp_path):
         assert lib[0]["path"] == "2023" and len(lib[0]["samples"]) == 1
         assert json.loads(call("/api/library?path=2023/07/15"))["total"] == 1
         assert refused("/api/copy", {"dest": "relative"}) == 400
+        assert refused("/api/plan", {}) == 400  # a missing field gets a plain message, not a raw error
     finally:
         server.shutdown()
         server.server_close()

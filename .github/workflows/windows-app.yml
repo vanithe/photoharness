@@ -1,0 +1,45 @@
+# Builds the Windows installer. Pushing a tag such as v0.3.1 also publishes it as a GitHub release.
+name: windows app
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Run the tests
+        run: |
+          python -m pip install -e ".[dev]"
+          python -m pytest -q
+      - name: Build photoharness.exe and the installer
+        shell: pwsh
+        run: ./packaging/build-windows.ps1
+      - name: Try the built app on made-up pictures
+        run: python packaging/smoke_test.py dist/photoharness/photoharness.exe
+      - name: Install it the way a person would, silently, and start it once
+        shell: pwsh
+        run: |
+          $setup = (Get-ChildItem dist/photoharness-setup-*.exe | Select-Object -First 1).FullName
+          Start-Process $setup -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART" -Wait
+          & "$env:LOCALAPPDATA\Programs\photoharness\photoharness.exe" --version
+          if ($LASTEXITCODE) { throw "The installed app didn't start." }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: photoharness-setup
+          path: dist/photoharness-setup-*.exe
+      - name: Publish the release with the installer attached
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $setup = (Get-ChildItem dist/photoharness-setup-*.exe | Select-Object -First 1).FullName
+          $v = "${{ github.ref_name }}".TrimStart("v")
+          (Get-Content packaging/release-notes.md -Raw).Replace("VERSION", $v) | Set-Content notes.md
+          gh release create "${{ github.ref_name }}" $setup --title "photoharness ${{ github.ref_name }}" --notes-file notes.md --verify-tag

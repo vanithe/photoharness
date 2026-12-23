@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Michael Foresto
 """Telling photos from screenshots and other pictures. A sorting aid, never a reason to delete anything."""
 from __future__ import annotations
 

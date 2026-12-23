@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Michael Foresto
 """Reading one photo: its fingerprints, its date, its thumbnail."""
 from __future__ import annotations
 
@@ -10,11 +12,14 @@ import exifread
 import numpy as np
 from PIL import Image, ImageOps
 
-try:
-    import pillow_heif
-    pillow_heif.register_heif_opener()
-except ImportError:  # HEIC photos are still gathered, just without a preview
-    pillow_heif = None
+pillow_heif = None  # whichever HEIC reader is installed; the name stays for older code
+for _name in ("pi_heif", "pillow_heif"):  # pi-heif only reads, which is all this needs, and carries no GPL parts
+    try:
+        pillow_heif = __import__(_name)
+        pillow_heif.register_heif_opener()
+        break
+    except ImportError:  # HEIC photos are still gathered, just without a preview
+        pillow_heif = None
 try:
     import rawpy
 except ImportError:  # camera RAW files are still gathered, just without a preview
