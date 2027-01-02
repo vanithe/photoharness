@@ -50,9 +50,9 @@ def under(path: str, folder: str) -> bool:
 
 
 def is_top(path: str) -> bool:
-    """The root of a drive, including Windows drives seen from Linux (/mnt/c)."""
+    """The root of a drive, wherever Linux or macOS opened it, including Windows drives seen from WSL (/mnt/c)."""
     p = Path(path)
-    return p.parent == p or bool(re.fullmatch(r"/mnt/[a-z]", str(p)))
+    return p.parent == p or os.path.ismount(p) or bool(re.fullmatch(r"/mnt/[a-z]", str(p)))
 
 
 # --- Google Takeout keeps the real date in a small .json beside each photo ---------------------

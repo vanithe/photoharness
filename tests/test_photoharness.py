@@ -521,3 +521,34 @@ def test_tall_and_wide_screenshots_are_not_grouped(db, tmp_path):
     run(db, tmp_path / "s")
     kinds.settle(db)
     assert db.one("SELECT count(*) FROM pairs") == 1 and len(similar.groups(db, 80, "screenshot")) == 2
+
+
+@pytest.mark.skipif(sys.platform == "win32", reason="Linux and macOS list drives from folders")
+def test_a_locked_folder_does_not_hide_the_drives_after_it(tmp_path, monkeypatch):
+    for n in ("a-locked", "b-photos", "c-empty"):
+        (tmp_path / n).mkdir()
+    (tmp_path / "b-photos" / "x.jpg").write_bytes(b"x")
+    real = os.scandir
+
+    def scandir(p="."):
+        p = str(p)
+        if p == "/media":
+            return real(tmp_path)
+        if p.startswith(("/mnt", "/media", "/run/media", "/Volumes")) or p.endswith("a-locked"):
+            raise PermissionError(13, "Permission denied")
+        return real(p)
+    monkeypatch.setattr(web.os, "scandir", scandir)
+    assert [d["name"] for d in web.drives()] == ["Home folder", "b-photos"]
+
+
+def test_windows_leftovers_are_skipped_at_the_top_of_any_drive(tmp_path, monkeypatch):
+    drive = tmp_path / "Data"
+    assert not scan.system_folder("Recovery", str(drive))
+    monkeypatch.setattr(scan.os.path, "ismount", lambda p: str(p) == str(drive))
+    assert scan.system_folder("Recovery", str(drive)) and not scan.system_folder("Recovery", str(drive / "Trips"))
+
+
+def test_folder_example_suits_this_computer():
+    with pytest.raises(ValueError) as e:
+        organize.check_dest("Photos")
+    assert ("D:\\" in str(e.value)) == (os.name == "nt")

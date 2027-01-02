@@ -36,12 +36,16 @@ def drives() -> list[dict]:
     else:
         for base in ("/mnt", "/media", f"/media/{os.environ.get('USER', '')}", f"/run/media/{os.environ.get('USER', '')}", "/Volumes"):
             try:
-                for e in sorted(os.scandir(base), key=lambda e: e.name):
+                found = sorted(os.scandir(base), key=lambda e: e.name)
+            except OSError:
+                continue
+            for e in found:
+                try:
                     if e.is_dir() and not e.name.startswith(("wsl", ".")) and any(os.scandir(e.path)):
                         name = f"{e.name.upper()}: drive" if base == "/mnt" and len(e.name) == 1 else e.name
                         out.append({"path": e.path, "name": name})
-            except OSError:
-                continue
+                except OSError:  # one locked folder mustn't hide the drives after it
+                    continue
     return list({d["path"]: d for d in out}.values())
 
 
@@ -170,7 +174,7 @@ class App:
                 "left_out": q("SELECT count(*) FROM ignored"),
                 "keeping": q(f"SELECT count(*) FROM photos p WHERE {LIVE}"),
                 "problems": q("SELECT count(*) FROM problems"), "roots": json.loads(self.db.get("roots", "[]")),
-                "dest": self.db.get("dest"), "min_px": int(self.db.get("min_px", "256")),
+                "dest": self.db.get("dest"), "example": organize.EXAMPLE, "min_px": int(self.db.get("min_px", "256")),
                 "last_scan": json.loads(self.db.get("last_scan", "null")), "version": __version__,
                 "raw": photo.rawpy is not None, "heic": photo.pillow_heif is not None}
 

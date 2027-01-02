@@ -87,9 +87,12 @@ def plan(db: DB, dest: str) -> dict:
             "free": shutil.disk_usage(here).free, "folders": len({os.path.dirname(j[2]) for j in jobs})}
 
 
+EXAMPLE = "D:\\Photos" if os.name == "nt" else str(Path.home() / "Photos")
+
+
 def check_dest(dest: str) -> str:
     if not dest or not os.path.isabs(dest):
-        raise ValueError("Choose a full folder path, such as D:\\Photos.")
+        raise ValueError(f"Choose a full folder path, such as {EXAMPLE}.")
     p = Path(os.path.abspath(dest))
     if p.parent == p:
         raise ValueError("Choose a folder on that drive, not the whole drive.")

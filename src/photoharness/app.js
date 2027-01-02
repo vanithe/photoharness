@@ -278,7 +278,7 @@ async function copy() {
   if (!S.copies) return empty("Copy to folders");
   if (S.job.running) return progress(mine);
   const j = S.job, r = j.kind === "copy" ? j.result : null, plan = h("div");
-  const dest = h("input", {type: "text", id: "dest", value: S.dest, placeholder: "D:\\Photos", onchange: () => check(), autocomplete: "off", spellcheck: false});
+  const dest = h("input", {type: "text", id: "dest", value: S.dest, placeholder: S.example, onchange: () => check(), autocomplete: "off", spellcheck: false});
   const check = async () => {
     fill(plan); if (!dest.value.trim()) return;
     try {

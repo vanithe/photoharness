@@ -43,7 +43,20 @@ If you'd rather run the code itself, install [Python 3.11 or newer](https://www.
 1. On this page, click the green **Code** button, then **Download ZIP**, and unzip it.
 2. Double-click `start-windows.bat`. The first time, it spends a minute or two setting up.
 
-### macOS or Linux
+### Linux
+
+You need Python 3.11 or newer. In a terminal:
+
+```bash
+git clone https://github.com/vanithe/photoharness && cd photoharness
+./start-linux.sh --menu
+```
+
+The first run spends a minute or two setting up inside that folder, then adds **photoharness** to your apps menu. Open it
+there, or run `./start-linux.sh`. Keep the terminal window open while you use it, and close it when you're done.
+Drives show up once they're open in your file manager.
+
+### macOS
 
 You need Python 3.11 or newer. In a terminal:
 
@@ -60,7 +73,7 @@ On a Windows PC with WSL, use the Windows installer instead: reading drives thro
 1. **Find photos:** tick the drives or folders to search, then press **Find my photos**. Try one folder first.
 2. **Duplicates:** check the look-alike groups and approve them. Exact copies are already handled for you.
 3. **Library:** see how your year, month and day folders will look.
-4. **Copy to folders:** choose an empty folder on a drive with room, such as `D:\Photos`, then press **Copy**.
+4. **Copy to folders:** choose an empty folder on a drive with room, such as `D:\Photos` or `/media/you/Drive/Photos`, then press **Copy**.
 
 Nothing is moved or deleted until you press **Delete** or approve a batch of screenshots, and even then you can put things back until you choose **Delete for good**.
 
